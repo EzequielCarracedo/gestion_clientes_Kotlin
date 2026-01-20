@@ -39,7 +39,7 @@ fun crearClient(): Cliente {
  * @see demanarDadesClient
  * @see consultaClientCodi
  */
-fun dadesClient(clientTemporal: Cliente, fileCliente: File, cambiarCodi: Boolean = false, codi: Int): Cliente {
+fun dadesClient(clientTemporal: Cliente, fileCliente: File, index: File, cambiarCodi: Boolean = false, codi: Int): Cliente {
     //Demanem les dades del client
     var codiCorrecte = false
     var valor = 0
@@ -47,7 +47,7 @@ fun dadesClient(clientTemporal: Cliente, fileCliente: File, cambiarCodi: Boolean
         do {
             valor = demanarEnter("Introdueix el codi del client(4 digits): ", Integer.MIN_VALUE, Integer.MAX_VALUE)
             scan.nextLine()
-            var client = consultaClientCodi(fileCliente, valor, null)
+            var client = consultaClientCodi(index, valor, null)
             //Mirem si un altre client te el mateix codi
             if (client == 0) {
                 clientTemporal.codi = valor
@@ -96,13 +96,13 @@ fun demanarDadesClient(clientTemporal: Cliente) {
 fun altaClient(clientTemporal: Cliente, fileCliente: File, index: File) {
     //Obrim els escriptors del fitxer.
     val escriptor = obrirAccesDirecteEscriptor(fileCliente)
-    val index = obrirAccesDirecteEscriptor(index)
+    val index = obrirEscriptors(index)
 
     //Escrivim dins del fitxer
     escriureFitxerDirecte(escriptor, clientTemporal.codi)
     var punter = escriptor.filePointer
-    escriureFitxerDirecte(index, clientTemporal.codi)
-    escriureFitxerDirecte(index, punter)//ESCRIVIM EL CODI AL INDEX
+    escriureFitxer(index, clientTemporal.codi)//ESCRIVIM EL CODI AL INDEX
+    escriureFitxer(index, punter)//Escribim la posicio al index
     escriureFitxerDirecte(escriptor, clientTemporal.nom)
     escriureFitxerDirecte(escriptor, clientTemporal.cognoms)
     escriureFitxerDirecte(escriptor, clientTemporal.diaNaixement)
@@ -114,6 +114,7 @@ fun altaClient(clientTemporal: Cliente, fileCliente: File, index: File) {
 
     //Tanquem el escriptor
     escriptor.close()
+    index.close()
     println("Client pujat amb exit!")
 }
 
