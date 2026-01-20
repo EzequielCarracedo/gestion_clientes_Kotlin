@@ -41,12 +41,14 @@ fun escriureFitxerDirecte(escriptor: RandomAccessFile, dada: Any) {
  */
 fun llegirFitxerDirecte(lector: RandomAccessFile, dada: Any): Any {
     var resultat: Any
+
     try {
         when (dada) {
             is Int -> resultat = lector.readInt()
             is String -> resultat = lector.readUTF()
             is Double -> resultat = lector.readDouble()
             is Boolean -> resultat = lector.readBoolean()
+            is Long -> resultat = lector.readLong()
             else -> resultat = ""
         }
     } catch (e: EOFException) { //Fem un "catch" per agafar el end of file i que no peti el programa.
@@ -93,6 +95,7 @@ fun llegirFitxer(dis: DataInputStream, dada: Any): Any {
             is String -> resultat = dis.readUTF()
             is Double -> resultat = dis.readDouble()
             is Boolean -> resultat = dis.readBoolean()
+            is Long -> resultat = dis.readLong()
             else -> resultat = ""
         }
     } catch (e: EOFException) { //Fem un "catch" per agafar el end of file i que no peti el programa.

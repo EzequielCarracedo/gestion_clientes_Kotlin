@@ -102,7 +102,7 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
     var clientTemporal = crearClient()
     when (eleccio) {
         1 -> {
-            dadesClient(clientTemporal, fileCliente, index, true, 0)
+            dadesClient(clientTemporal, fileCliente, true, 0)
             altaClient(clientTemporal, fileCliente, index)
         }
         2 -> {
@@ -113,7 +113,7 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
         3 -> gestionarConsultaCodi(fileCliente)
         4 -> gestionarModificarCliente(fileCliente, index)
         5 -> gestionarEsborrarClient(fileCliente)
-        6 -> imprimirLlistatClients(fileCliente)
+        6 -> imprimirLlistatClients(fileCliente, index)
     }
 }
 
