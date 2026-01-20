@@ -110,7 +110,6 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
                 demanarEnter("Introudeix la posicio que vols consultar: ", Integer.MIN_VALUE, Integer.MAX_VALUE)
             consultaClientPosicio(fileCliente, posicio, index)
         }
-
         3 -> gestionarConsultaCodi(fileCliente)
         4 -> gestionarModificarCliente(fileCliente, index)
         5 -> gestionarEsborrarClient(fileCliente)
