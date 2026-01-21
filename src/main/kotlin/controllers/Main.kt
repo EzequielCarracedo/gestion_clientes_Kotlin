@@ -103,7 +103,7 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
     when (eleccio) {
         1 -> {
             dadesClient(clientTemporal, fileCliente, true, 0)
-            altaClient(clientTemporal, fileCliente, index)
+            altaClient(clientTemporal, fileCliente, index, escriureCodi = true)
         }
 
         2 -> {
