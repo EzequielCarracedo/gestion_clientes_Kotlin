@@ -1,7 +1,6 @@
 package utilities
 
 import org.example.controllers.longituds
-import java.io.DataInputStream
 import java.io.File
 import java.io.RandomAccessFile
 
@@ -107,9 +106,9 @@ fun altaClient(clientTemporal: Cliente, fileCliente: File, index: File) {
     val index = obrirEscriptors(index)
 
     //Escrivim dins del fitxer
-    var posicioPunter = fileCliente.length()
+    var posicioPunter: Long = fileCliente.length()
+    escriptor.seek(posicioPunter)
     escriureFitxerDirecte(escriptor, clientTemporal.codi)
-    println(posicioPunter)
     escriureFitxer(index, clientTemporal.codi)//ESCRIVIM EL CODI AL INDEX
     escriureFitxer(index, posicioPunter)//Escribim la posicio al index
     escriureFitxerDirecte(escriptor, clientTemporal.nom)
@@ -138,11 +137,10 @@ fun altaClient(clientTemporal: Cliente, fileCliente: File, index: File) {
  * @see demanarString
  * @see imprimirClient
  */
-fun gestionarConsultaCodi(fileCliente: File) {
+fun gestionarConsultaCodi(fileCliente: File, index: File) {
     var codi: Int = demanarEnter("Introdueix el codi del client(4 digits): ", Integer.MIN_VALUE, Integer.MAX_VALUE)
-    var lector = obrirLectors(fileCliente)
-    var client: Long = consultaClientCodi(fileCliente, codi)
-    if (client.toInt() != 0) imprimirClient(fileCliente, client)
+    var client: Long = consultaClientCodi(index, codi)
+    if (client != Long.MIN_VALUE) imprimirClient(fileCliente, client)
     else println("Final del fitxer, no s'ha trobat cap client amb el codi: " + codi)
 }
 
@@ -155,19 +153,20 @@ fun gestionarConsultaCodi(fileCliente: File) {
  * @author Ezequiel Carracedo
  * @return Retorna el codi del client en un int. En cas de no trobarlo, retorna 0.
  */
-fun consultaClientCodi(fileCliente: File, codi: Int): Long {
+fun consultaClientCodi(index: File, codi: Int): Long {
     var esCorrecte: Boolean = false
-    var resultat : Long = 0L
-    var lector = obrirLectors(fileCliente)
+    var resultat: Long = 0L
+    var lector = obrirLectors(index)
     do {
         var codiClient = llegirFitxer(lector, codi)
         if (codiClient == "") {   //Si el valor es buit finalitzem el bucle per evitar errors
             esCorrecte = true
+            resultat = Long.MIN_VALUE
         } else {
             if (codiClient == codi) {
                 esCorrecte = true
-                resultat = (llegirFitxer(lector, 0) as Number).toLong()
-            } else iterarValorsFitxer(lector) //iterem els valors del client per llegir el seguent codi.
+                resultat = (llegirFitxer(lector, 0L) as Number).toLong()
+            } else iterarValorsIndex(lector) //iterem els valors del client per llegir el seguent codi.
         }
     } while (!esCorrecte)
     lector.close()
@@ -189,7 +188,6 @@ fun consultaClientPosicio(fileCliente: File, posicio: Int, index: File) {
     var esCorrecte: Boolean = false
     var contador: Int = 1
     val lectorIndex = obrirLectors(index)
-    val lectorFitxer = obrirAccesDirecteLector(fileCliente)
     do {
         var dada = llegirFitxer(lectorIndex, 0)
         if (dada == "") {   //Si el valor es buit finalitzem el bucle per evitar errors.
@@ -198,16 +196,13 @@ fun consultaClientPosicio(fileCliente: File, posicio: Int, index: File) {
         } else {    //Si el valor no esta buit, seguim iterant el fitxer.
             if (posicio == contador) {
                 esCorrecte = true
-                imprimirClientDirecte(lectorFitxer, dada as Long)
+                dada = llegirFitxer(lectorIndex, 0L)
+                imprimirClient(fileCliente, dada as Long)
             } else contador++
-            iterarValorsFitxer(lectorIndex)
+            iterarValorsIndex(lectorIndex)
         }
     } while (!esCorrecte)
     lectorIndex.close() //Tanquem el lector.
-}
-
-fun imprimirClientDirecte(lectorDirecte: RandomAccessFile, posicio: Long) {
-
 }
 
 
@@ -220,21 +215,22 @@ fun imprimirClientDirecte(lectorDirecte: RandomAccessFile, posicio: Long) {
  */
 fun imprimirLlistatClients(fileCliente: File, index: File) {
     var esCorrecte: Boolean = false
-    var lectorDirecte = obrirAccesDirecteLector(index)
+    var lectorIndex = obrirLectors(index)
     do {
-        var dada = llegirFitxerDirecte(lectorDirecte, 0)
+        var dada = llegirFitxer(lectorIndex, 0)
         if (dada == "") {
             esCorrecte = true
         } else {
-            dada = llegirFitxerDirecte(lectorDirecte, 1L)
-            if (dada== "")
-            else{
+            dada = llegirFitxer(lectorIndex, 1L)
+            if (dada != "") {
                 var posicio = (dada as Number).toLong()
-                imprimirClient(fileCliente, dada as Long)
+                println(posicio)
+                imprimirClient(fileCliente, posicio)
             }
+            else esCorrecte = true
         }
     } while (!esCorrecte)
-    lectorDirecte.close()
+    lectorIndex.close()
 }
 
 /**
@@ -283,14 +279,15 @@ fun imprimirClient(fileCliente: File, posicio: Long) {
  * @see modificarClient
  */
 fun gestionarModificarCliente(fileCliente: File, index: File) {
-    val lector = obrirLectors(fileCliente)
     var codi: Int = demanarEnter("Introdueix el codi del client(4 digits): ", Integer.MIN_VALUE, Integer.MAX_VALUE)
     scan.nextLine()
-    var client = consultaClientCodi(fileCliente, codi)
-    print("El client que modificarás es: ")
-    imprimirClient(fileCliente, client)
-    modificarClient(codi, fileCliente, index)
-    lector.close()
+    var client : Long = consultaClientCodi(fileCliente, codi)
+    if (client != Long.MIN_VALUE){
+        print("El client que modificarás es: ")
+        imprimirClient(fileCliente, client)
+       // modificarClient(codi, fileCliente, index)
+    }
+    else println("Final del fitxer, no s'ha trobat cap client amb el codi: $codi")
 }
 
 /**
@@ -320,7 +317,7 @@ fun modificarClient(
                 var clientTemporal = crearClient()
                 clientTemporal = dadesClient(clientTemporal, fileCliente, false, codi)
                 altaClient(clientTemporal, fileCliente, index)
-                iterarValorsFitxer(lectorCopia) // Iterem els valors del lector un cop que hem grabat el client modificat per seguir llegint i copiant.
+                iterarValorsIndex(lectorCopia) // Iterem els valors del lector un cop que hem grabat el client modificat per seguir llegint i copiant.
             } else { //mentre no el trobi, copia linia a linia el fitxer copia al original.
                 escriureFitxer(escriptorFileOriginal, dada)
                 escriureClientFitxer(escriptorFileOriginal, lectorCopia)
@@ -374,7 +371,7 @@ fun esborrarClient(fileCliente: File, codi: Int) {
             if (dada != codi) {  //si es diferent al codi, el copiem,
                 escriureFitxer(escriptor, dada)
                 escriureClientFitxer(escriptor, lectorCopia)
-            } else iterarValorsFitxer(lectorCopia)
+            } else iterarValorsIndex(lectorCopia)
         }
     } while (!esCorrecte)
     println("Client esborrat amb exit!")

@@ -21,7 +21,6 @@ import java.io.RandomAccessFile
  * @author Ezequiel Carracedo
  */
 fun escriureFitxerDirecte(escriptor: RandomAccessFile, dada: Any) {
-
     //Escribim al fitxer segons la dada que arribi.
     when (dada) {
         is Int -> escriptor.writeInt(dada)
@@ -29,7 +28,6 @@ fun escriureFitxerDirecte(escriptor: RandomAccessFile, dada: Any) {
         is String -> escriptor.writeUTF(dada)
         is Boolean -> escriptor.writeBoolean(dada)
     }
-
 }
 
 /**
@@ -74,6 +72,7 @@ fun escriureFitxer(escriptor: DataOutputStream, dada: Any) {
         is Int -> escriptor.writeInt(dada)
         is String -> escriptor.writeUTF(dada)
         is Boolean -> escriptor.writeBoolean(dada)
+        is Long -> escriptor.writeLong(dada)
     }
     escriptor.flush()
 }
@@ -114,16 +113,8 @@ fun llegirFitxer(dis: DataInputStream, dada: Any): Any {
  * @param lector - Lector que utilitzarem
  * @author Ezequiel Carracedo
  */
-fun iterarValorsFitxer(lector: DataInputStream) {
-    var dada = llegirFitxer(lector, "")
-    dada = llegirFitxer(lector, "")
-    dada = llegirFitxer(lector, 0)
-    dada = llegirFitxer(lector, 0)
-    dada = llegirFitxer(lector, 0)
-    dada = llegirFitxer(lector, "")
-    dada = llegirFitxer(lector, "")
-    dada = llegirFitxer(lector, true)
-
+fun iterarValorsIndex(lector: DataInputStream) {
+    var dada = llegirFitxer(lector, 0L)
 }
 
 

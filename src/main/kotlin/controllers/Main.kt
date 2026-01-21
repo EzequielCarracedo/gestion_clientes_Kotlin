@@ -105,15 +105,17 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
             dadesClient(clientTemporal, fileCliente, true, 0)
             altaClient(clientTemporal, fileCliente, index)
         }
-        /**2 -> {
+
+        2 -> {
             var posicio: Int =
                 demanarEnter("Introudeix la posicio que vols consultar: ", Integer.MIN_VALUE, Integer.MAX_VALUE)
             consultaClientPosicio(fileCliente, posicio, index)
-        }*/
-      //  3 -> gestionarConsultaCodi(fileCliente)
-      //  4 -> gestionarModificarCliente(fileCliente, index)
-      //  5 -> gestionarEsborrarClient(fileCliente)
-      6 -> imprimirLlistatClients(fileCliente, index)
+        }
+
+        3 -> gestionarConsultaCodi(fileCliente, index)
+        4 -> gestionarModificarCliente(fileCliente, index)
+        //  5 -> gestionarEsborrarClient(fileCliente)
+        6 -> imprimirLlistatClients(fileCliente, index)
     }
 }
 
