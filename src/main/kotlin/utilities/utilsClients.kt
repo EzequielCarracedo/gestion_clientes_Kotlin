@@ -107,11 +107,11 @@ fun altaClient(clientTemporal: Cliente, fileCliente: File, index: File) {
     val index = obrirEscriptors(index)
 
     //Escrivim dins del fitxer
+    var posicioPunter = fileCliente.length()
     escriureFitxerDirecte(escriptor, clientTemporal.codi)
-    var punter = escriptor.filePointer
-    println(punter)
+    println(posicioPunter)
     escriureFitxer(index, clientTemporal.codi)//ESCRIVIM EL CODI AL INDEX
-    escriureFitxer(index, punter)//Escribim la posicio al index
+    escriureFitxer(index, posicioPunter)//Escribim la posicio al index
     escriureFitxerDirecte(escriptor, clientTemporal.nom)
     escriureFitxerDirecte(escriptor, clientTemporal.cognoms)
     escriureFitxerDirecte(escriptor, clientTemporal.diaNaixement)
@@ -221,7 +221,6 @@ fun imprimirClientDirecte(lectorDirecte: RandomAccessFile, posicio: Long) {
 fun imprimirLlistatClients(fileCliente: File, index: File) {
     var esCorrecte: Boolean = false
     var lectorDirecte = obrirAccesDirecteLector(index)
-
     do {
         var dada = llegirFitxerDirecte(lectorDirecte, 0)
         if (dada == "") {
@@ -233,7 +232,6 @@ fun imprimirLlistatClients(fileCliente: File, index: File) {
                 var posicio = (dada as Number).toLong()
                 imprimirClient(fileCliente, dada as Long)
             }
-
         }
     } while (!esCorrecte)
     lectorDirecte.close()
