@@ -8,7 +8,6 @@ val scan: Scanner = Scanner(System.`in`)
 /**Procediment que tanca l'escanner.
  *
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  *
  */
 fun tancarScanner() {
@@ -21,7 +20,6 @@ fun tancarScanner() {
  * @param String - Missatge que volem imprimir.
  * @return Retorna la String llegida.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  */
 fun demanarString(msg: String, llargada: Int): String {
     println(msg)
@@ -50,7 +48,6 @@ fun demanarString(msg: String, llargada: Int): String {
  * @param Int - Demana el inici i el final del rang de numeros que pots introduir.
  * @return Int - Retorna el numero ingressat en cas de ser un enter.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  */
 fun demanarEnter(msg: String, inici: Int, Fi: Int): Int {
     println(msg)

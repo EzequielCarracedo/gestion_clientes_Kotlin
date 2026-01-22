@@ -35,7 +35,6 @@ fun crearClient(): Cliente {
  * @param codi - El codi del client.
  * @return Retorna un Dataclass amb les dades demanades del client.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see demanarDadesClient
  * @see consultaClientCodi
  */
@@ -71,7 +70,6 @@ fun dadesClient(
  *
  * @param clientTemporal
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see demanarString
  */
 fun demanarDadesClient(clientTemporal: Cliente) {
@@ -135,7 +133,6 @@ fun altaClient(
  * @param fileCliente Fitxer original amb el llistat de clients.
  * @param index - File del index.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see consultaClientCodi
  * @see imprimirClient
  */
@@ -272,7 +269,6 @@ fun imprimirClient(fileCliente: File, posicio: Long) {
  *
  * @param fileCliente Fitxer original amb el llistat de clients.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see consultaClientCodi
  * @see demanarEnter
  * @see imprimirClient
@@ -315,7 +311,6 @@ fun modificarClient(
  *
  * @param File Fitxer original amb el llistat de clients
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see esborrarClient
  */
 fun gestionarEsborrarClient(index: File) {
@@ -333,7 +328,6 @@ fun gestionarEsborrarClient(index: File) {
  * @param File Fitxer original amb el llistat de clients
  * @param Int Codi del client que volem esborrar
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  */
 fun esborrarClient(index: File, codi: Int) {
     var esCorrecte: Boolean = false

@@ -33,7 +33,6 @@ fun main() {
 /**Procediment General que gestiona el menu i les eleccions.
  *
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see gestionarEleccio
  * @see menuFitxer
  */
@@ -62,7 +61,6 @@ fun procedimentEx2() {
  * Imprimeix un menú amb totes les accions escollibles del programa.
  *
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  */
 fun menuFitxer() {
     println()
@@ -89,7 +87,6 @@ fun menuFitxer() {
  * @param eleccio Accio del programa escollida per l'usuari
  * @param fileCliente Fitxer original amb el llistat de clients.
  * @author Ezequiel Carracedo
- * @author Hamza Ammi
  * @see dadesClient
  * @see altaClient
  * @see gestionarConsultaCodi
