@@ -118,32 +118,6 @@ fun iterarValorsIndex(lector: DataInputStream) {
 }
 
 
-/**
- * Procediment que llegeix i escriu totes les dades del client dins del ftixer binari.
- *
- * @param escriptor - escriptor que utilitzarem
- * @param lector - lector que utilitzarem
- * @author Ezequiel Carracedo
- */
-fun escriureClientFitxer(escriptor: DataOutputStream,lector: DataInputStream) {
-    var dada = llegirFitxer(lector, "")
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, "")
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, 0)
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, 0)
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, 0)
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, "")
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, "")
-    escriureFitxer(escriptor, dada)
-    dada = llegirFitxer(lector, true)
-    escriureFitxer(escriptor, dada)
-    escriptor.flush()
-}
 
 /**
  * Procediment que obre els escritptors
@@ -189,11 +163,22 @@ fun tancarLectors(lector: DataInputStream) {
     lector.close()
 }
 
-
+/**
+ * Procediment que tanca el lector de acces directe.
+ *
+ * @param file - fitxer
+ * @author Ezequiel Carracedo
+ */
 fun obrirAccesDirecteLector(fitxer: File): RandomAccessFile {
     return RandomAccessFile(fitxer, "r")
 }
 
+/**
+ * Procediment que tanca el escriptor de acces directe.
+ *
+ * @param file - fitxer
+ * @author Ezequiel Carracedo
+ */
 fun obrirAccesDirecteEscriptor(fitxer: File): RandomAccessFile {
     return RandomAccessFile(fitxer, "rw")
 }

@@ -48,7 +48,6 @@ fun dadesClient(
     //Demanem les dades del client
     var codiCorrecte = false
     var valor = 0
-
     if (cambiarCodi) {   //Si cambiarCodi es true, el demana, si es false, el guarda directament al data class
         do {
             valor = demanarEnter("Introdueix el codi del client(4 digits): ", Integer.MIN_VALUE, Integer.MAX_VALUE)
@@ -63,7 +62,6 @@ fun dadesClient(
     } else clientTemporal.codi = codi
     //Demanem la resta de dades.
     demanarDadesClient(clientTemporal)
-
     return clientTemporal
 }
 
@@ -135,10 +133,10 @@ fun altaClient(
  * Demana el codi i, gestiona i crida les accions que s'executaran per consultar el client per codi.
  *
  * @param fileCliente Fitxer original amb el llistat de clients.
+ * @param index - File del index.
  * @author Ezequiel Carracedo
  * @author Hamza Ammi
  * @see consultaClientCodi
- * @see demanarString
  * @see imprimirClient
  */
 fun gestionarConsultaCodi(fileCliente: File, index: File) {
@@ -149,13 +147,14 @@ fun gestionarConsultaCodi(fileCliente: File, index: File) {
 }
 
 /**
- * Consulta les dades d'un client partir del seu codi. Si el codi no existeix retorna la linia buida.
+ * Consulta les dades d'un client partir del seu codi. Si el codi no existeix retorna Long.Min value.
  *
  * @param File - Fitxer amb el llistat de clients
  * @param String - Codi del client que volem consultar
  * @param lector - Si no es pasa res com a parametre es creara un internatment.
+ * @see iterarValorsIndex
  * @author Ezequiel Carracedo
- * @return Retorna el codi del client en un int. En cas de no trobarlo, retorna 0.
+ * @return Retorna la posicio del punter en Long.
  */
 fun consultaClientCodi(index: File, codi: Int): Long {
     var esCorrecte: Boolean = false
@@ -170,7 +169,7 @@ fun consultaClientCodi(index: File, codi: Int): Long {
             if (codiClient == codi) {
                 esCorrecte = true
                 resultat = (llegirFitxer(lector, 0L) as Number).toLong()
-            } else iterarValorsIndex(lector) //iterem els valors del client per llegir el seguent codi.
+            } else iterarValorsIndex(lector) //iterem els valors del index per llegir el seguent codi.
         }
     } while (!esCorrecte)
     lector.close()
@@ -185,7 +184,6 @@ fun consultaClientCodi(index: File, codi: Int): Long {
  * @param posicio Posició del client que volem consultar
  * @author Ezequiel Carracedo
  * @return Retorna un client que estigui a la posició determinada.
- * @see iterarValorsFitxer
  * @see imprimirClient
  */
 fun consultaClientPosicio(fileCliente: File, posicio: Int, index: File) {
@@ -307,6 +305,7 @@ fun modificarClient(
     var esCorrecte: Boolean = false
     var clientTemporal = crearClient()
     clientTemporal = dadesClient(clientTemporal, fileCliente, false, codi)
+    //Li pasem la mateixa posicio del client que volem modificar i sobreescrivim.
     altaClient(clientTemporal, fileCliente, index, posicio, escriureCodi = false)
 }
 
@@ -319,7 +318,7 @@ fun modificarClient(
  * @author Hamza Ammi
  * @see esborrarClient
  */
-fun gestionarEsborrarClient(fileCliente: File, index: File) {
+fun gestionarEsborrarClient(index: File) {
     var codi: Int =
         demanarEnter("Introdueix el codi del client que vols esborrar: ", Integer.MIN_VALUE, Integer.MAX_VALUE)
     var resultat = consultaClientCodi(index, codi)
@@ -354,25 +353,35 @@ fun esborrarClient(index: File, codi: Int) {
 
 }
 
+
+
+/**
+ * Imprimeix els clients ordenats per codi de manera ascendent.
+ *
+ * @param File Fitxer original amb el llistat de clients
+ * @param Index File de index.
+ * @author Ezequiel Carracedo
+ */
 fun imprimirPerCodi(index: File, fileCliente: File) {
+    //Definim un map temporal.
     var mapIndex: MutableMap<Int, Long> = mutableMapOf()
     var lector = obrirLectors(index)
     do {
         var codi = llegirFitxer(lector, 0)
-        if (codi!=""){
+        if (codi != "") {
             var posicio = llegirFitxer(lector, 0L)
-
+            //Llegim i guardem tots els del index i els carreguem en memoria.
             mapIndex[codi as Int] = posicio as Long
         }
-    }while (codi!="")
+    } while (codi != "")
 
-   var mapOrdenat = mapIndex.toSortedMap()
+    //Ordenem el map.
+    var mapOrdenat = mapIndex.toSortedMap()
 
+    //Imprimim cada element, ignorant els "elminats"
     for (posicio in mapOrdenat.values) {
         if (posicio != Long.MIN_VALUE) {
             imprimirClient(fileCliente, posicio)
         }
     }
-
-
 }

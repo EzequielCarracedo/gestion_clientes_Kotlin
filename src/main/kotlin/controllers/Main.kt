@@ -14,7 +14,7 @@ import utilities.scan
 import utilities.tancarScanner
 import java.io.File
 
-
+//Enum class amb les longituds dels atributs.
 enum class longituds(val longitud: Int) {
     menu(7),
     nom(20),
@@ -92,7 +92,6 @@ fun menuFitxer() {
  * @author Hamza Ammi
  * @see dadesClient
  * @see altaClient
- * @see gestionarConsultaPosicio
  * @see gestionarConsultaCodi
  * @see gestionarModificarCliente
  * @see demanarEnter
@@ -116,7 +115,7 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
 
         3 -> gestionarConsultaCodi(fileCliente, index)
         4 -> gestionarModificarCliente(fileCliente, index)
-        5 -> gestionarEsborrarClient(fileCliente, index)
+        5 -> gestionarEsborrarClient(index)
         6 -> imprimirLlistatClients(fileCliente, index)
         7 -> imprimirPerCodi(index, fileCliente)
     }

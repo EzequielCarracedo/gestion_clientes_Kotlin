@@ -1,0 +1,82 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:interfaces////PointingToDeclaration/-git-hub-classroom-template/interfaces/index.html
+$dokka.location:interfaces/MyInterface///PointingToDeclaration/-git-hub-classroom-template/interfaces/-my-interface/index.html
+$dokka.location:models////PointingToDeclaration/-git-hub-classroom-template/models/index.html
+$dokka.location:models/MyModel///PointingToDeclaration/-git-hub-classroom-template/models/-my-model/index.html
+$dokka.location:models/MyModel/MyModel/#/PointingToDeclaration/-git-hub-classroom-template/models/-my-model/-my-model.html
+$dokka.location:models/MyModel/function/#/PointingToDeclaration/-git-hub-classroom-template/models/-my-model/function.html
+$dokka.location:org.example.controllers////PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/index.html
+$dokka.location:org.example.controllers/MainKt///PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/-main-kt/index.html
+$dokka.location:org.example.controllers/MainKt/gestionarEleccio/#kotlin.Int#java.io.File#java.io.File/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/-main-kt/gestionar-eleccio.html
+$dokka.location:org.example.controllers/MainKt/main/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/-main-kt/main.html
+$dokka.location:org.example.controllers/MainKt/menuFitxer/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/-main-kt/menu-fitxer.html
+$dokka.location:org.example.controllers/MainKt/procedimentEx2/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/-main-kt/procediment-ex2.html
+$dokka.location:org.example.controllers/longituds.adrecaPostal///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-git-hub-classroom-template/org.example.controllers/longituds/adreca-postal/index.html
+$dokka.location:org.example.controllers/longituds.cognoms///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-git-hub-classroom-template/org.example.controllers/longituds/cognoms/index.html
+$dokka.location:org.example.controllers/longituds.email///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-git-hub-classroom-template/org.example.controllers/longituds/email/index.html
+$dokka.location:org.example.controllers/longituds.menu///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-git-hub-classroom-template/org.example.controllers/longituds/menu/index.html
+$dokka.location:org.example.controllers/longituds.nom///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-git-hub-classroom-template/org.example.controllers/longituds/nom/index.html
+$dokka.location:org.example.controllers/longituds///PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/longituds/index.html
+$dokka.location:org.example.controllers/longituds/getEntries/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/longituds/get-entries.html
+$dokka.location:org.example.controllers/longituds/getLongitud/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/longituds/get-longitud.html
+$dokka.location:org.example.controllers/longituds/valueOf/#kotlin.String/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/longituds/value-of.html
+$dokka.location:org.example.controllers/longituds/values/#/PointingToDeclaration/-git-hub-classroom-template/org.example.controllers/longituds/values.html
+$dokka.location:utilities////PointingToDeclaration/-git-hub-classroom-template/utilities/index.html
+$dokka.location:utilities/Cliente///PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/index.html
+$dokka.location:utilities/Cliente/Cliente/#kotlin.Int#kotlin.String#kotlin.String#kotlin.Int#kotlin.Int#kotlin.Int#kotlin.String#kotlin.String#kotlin.Boolean/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/-cliente.html
+$dokka.location:utilities/Cliente/getAdrecaPostal/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-adreca-postal.html
+$dokka.location:utilities/Cliente/getAnyNaixement/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-any-naixement.html
+$dokka.location:utilities/Cliente/getCodi/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-codi.html
+$dokka.location:utilities/Cliente/getCognoms/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-cognoms.html
+$dokka.location:utilities/Cliente/getDiaNaixement/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-dia-naixement.html
+$dokka.location:utilities/Cliente/getEmail/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-email.html
+$dokka.location:utilities/Cliente/getEsVip/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-es-vip.html
+$dokka.location:utilities/Cliente/getMesNaixement/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-mes-naixement.html
+$dokka.location:utilities/Cliente/getNom/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/get-nom.html
+$dokka.location:utilities/Cliente/setAdrecaPostal/#kotlin.String/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-adreca-postal.html
+$dokka.location:utilities/Cliente/setAnyNaixement/#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-any-naixement.html
+$dokka.location:utilities/Cliente/setCodi/#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-codi.html
+$dokka.location:utilities/Cliente/setCognoms/#kotlin.String/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-cognoms.html
+$dokka.location:utilities/Cliente/setDiaNaixement/#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-dia-naixement.html
+$dokka.location:utilities/Cliente/setEmail/#kotlin.String/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-email.html
+$dokka.location:utilities/Cliente/setEsVip/#kotlin.Boolean/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-es-vip.html
+$dokka.location:utilities/Cliente/setMesNaixement/#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-mes-naixement.html
+$dokka.location:utilities/Cliente/setNom/#kotlin.String/PointingToDeclaration/-git-hub-classroom-template/utilities/-cliente/set-nom.html
+$dokka.location:utilities/MyUtilsKt///PointingToDeclaration/-git-hub-classroom-template/utilities/-my-utils-kt/index.html
+$dokka.location:utilities/MyUtilsKt/demanarEnter/#kotlin.String#kotlin.Int#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-my-utils-kt/demanar-enter.html
+$dokka.location:utilities/MyUtilsKt/demanarString/#kotlin.String#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-my-utils-kt/demanar-string.html
+$dokka.location:utilities/MyUtilsKt/getScan/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-my-utils-kt/get-scan.html
+$dokka.location:utilities/MyUtilsKt/tancarScanner/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-my-utils-kt/tancar-scanner.html
+$dokka.location:utilities/UtilsClientsKt///PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/index.html
+$dokka.location:utilities/UtilsClientsKt/altaClient/#utilities.Cliente#java.io.File#java.io.File#kotlin.Long#kotlin.Boolean/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/alta-client.html
+$dokka.location:utilities/UtilsClientsKt/consultaClientCodi/#java.io.File#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/consulta-client-codi.html
+$dokka.location:utilities/UtilsClientsKt/consultaClientPosicio/#java.io.File#kotlin.Int#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/consulta-client-posicio.html
+$dokka.location:utilities/UtilsClientsKt/crearClient/#/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/crear-client.html
+$dokka.location:utilities/UtilsClientsKt/dadesClient/#utilities.Cliente#java.io.File#kotlin.Boolean#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/dades-client.html
+$dokka.location:utilities/UtilsClientsKt/demanarDadesClient/#utilities.Cliente/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/demanar-dades-client.html
+$dokka.location:utilities/UtilsClientsKt/esborrarClient/#java.io.File#kotlin.Int/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/esborrar-client.html
+$dokka.location:utilities/UtilsClientsKt/gestionarConsultaCodi/#java.io.File#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/gestionar-consulta-codi.html
+$dokka.location:utilities/UtilsClientsKt/gestionarEsborrarClient/#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/gestionar-esborrar-client.html
+$dokka.location:utilities/UtilsClientsKt/gestionarModificarCliente/#java.io.File#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/gestionar-modificar-cliente.html
+$dokka.location:utilities/UtilsClientsKt/imprimirClient/#java.io.File#kotlin.Long/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/imprimir-client.html
+$dokka.location:utilities/UtilsClientsKt/imprimirLlistatClients/#java.io.File#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/imprimir-llistat-clients.html
+$dokka.location:utilities/UtilsClientsKt/imprimirPerCodi/#java.io.File#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/imprimir-per-codi.html
+$dokka.location:utilities/UtilsClientsKt/modificarClient/#kotlin.Int#java.io.File#java.io.File#kotlin.Long/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-clients-kt/modificar-client.html
+$dokka.location:utilities/UtilsFitxersKt///PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/index.html
+$dokka.location:utilities/UtilsFitxersKt/escriureFitxer/#java.io.DataOutputStream#kotlin.Any/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/escriure-fitxer.html
+$dokka.location:utilities/UtilsFitxersKt/escriureFitxerDirecte/#java.io.RandomAccessFile#kotlin.Any/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/escriure-fitxer-directe.html
+$dokka.location:utilities/UtilsFitxersKt/iterarValorsIndex/#java.io.DataInputStream/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/iterar-valors-index.html
+$dokka.location:utilities/UtilsFitxersKt/llegirFitxer/#java.io.DataInputStream#kotlin.Any/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/llegir-fitxer.html
+$dokka.location:utilities/UtilsFitxersKt/llegirFitxerDirecte/#java.io.RandomAccessFile#kotlin.Any/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/llegir-fitxer-directe.html
+$dokka.location:utilities/UtilsFitxersKt/obrirAccesDirecteEscriptor/#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/obrir-acces-directe-escriptor.html
+$dokka.location:utilities/UtilsFitxersKt/obrirAccesDirecteLector/#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/obrir-acces-directe-lector.html
+$dokka.location:utilities/UtilsFitxersKt/obrirEscriptors/#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/obrir-escriptors.html
+$dokka.location:utilities/UtilsFitxersKt/obrirLectors/#java.io.File/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/obrir-lectors.html
+$dokka.location:utilities/UtilsFitxersKt/tancarEscriptors/#java.io.DataOutputStream/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/tancar-escriptors.html
+$dokka.location:utilities/UtilsFitxersKt/tancarLectors/#java.io.DataInputStream/PointingToDeclaration/-git-hub-classroom-template/utilities/-utils-fitxers-kt/tancar-lectors.html
+interfaces
+models
+org.example.controllers
+utilities
+
