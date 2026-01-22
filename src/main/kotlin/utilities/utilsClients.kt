@@ -78,15 +78,15 @@ fun dadesClient(
  */
 fun demanarDadesClient(clientTemporal: Cliente) {
     clientTemporal.nom =
-        demanarString("Introdueix el nom del client(maxim 20 Caracters): ", longituds.nom.longitud).trim()
+        demanarString("Introdueix el nom del client(maxim 20 Caracters): ", longituds.nom.longitud)
     clientTemporal.cognoms =
-        demanarString("Introdueix els cognoms del client(maxim 30 Caracters): ", longituds.cognoms.longitud).trim()
+        demanarString("Introdueix els cognoms del client(maxim 30 Caracters): ", longituds.cognoms.longitud)
     clientTemporal.diaNaixement = demanarEnter("Introdueix la data de naixement del client, DIA(DD): ", 0, 31)
     clientTemporal.mesNaixement = demanarEnter("MES(MM): ", 0, 12)
     clientTemporal.anyNaixement = demanarEnter("ANY(YYYY): ", 1900, 3000)
     scan.nextLine()
     clientTemporal.adrecaPostal =
-        demanarString("Introdueix l'adreça postal del client(maxim 40 Caracters): ", longituds.adrecaPostal.longitud)
+        demanarString("Introdueix l'adreça postal del client(maxim 30 Caracters): ", longituds.adrecaPostal.longitud)
     clientTemporal.email =
         demanarString("Introdueix el email del client(maxim 30 Caracters): ", longituds.email.longitud)
     clientTemporal.esVip = demanarString("Es vip?: true/false", 5).lowercase().toBoolean()
@@ -222,14 +222,13 @@ fun imprimirLlistatClients(fileCliente: File, index: File) {
     var lectorIndex = obrirLectors(index)
     do {
         var dada = llegirFitxer(lectorIndex, 0)
-        if (dada == "") {
-            esCorrecte = true
-        } else {
+        if (dada != "" && dada != Int.MIN_VALUE) {
             dada = llegirFitxer(lectorIndex, 1L)
-            if (dada != "") {
-                var posicio = (dada as Number).toLong()
-                println(posicio)
-                imprimirClient(fileCliente, posicio)
+            var posicio = (dada as Number).toLong()
+            imprimirClient(fileCliente, posicio)
+        } else {
+            if (dada == Int.MIN_VALUE) {
+                iterarValorsIndex(lectorIndex)
             } else esCorrecte = true
         }
     } while (!esCorrecte)
@@ -250,9 +249,9 @@ fun imprimirClient(fileCliente: File, posicio: Long) {
     var dada = llegirFitxerDirecte(lector, 0)
     print("Codi: $dada, ")
     dada = llegirFitxerDirecte(lector, "")
-    print("Nom: $dada, ")
+    print("Nom: ${dada.toString().trim()}, ")
     dada = llegirFitxerDirecte(lector, "")
-    print("Cognom: $dada, ")
+    print("Cognom: ${dada.toString().trim()}, ")
     dada = llegirFitxerDirecte(lector, 0)
     print("Data naixement: $dada/")
     dada = llegirFitxerDirecte(lector, 0)
@@ -260,9 +259,9 @@ fun imprimirClient(fileCliente: File, posicio: Long) {
     dada = llegirFitxerDirecte(lector, 0)
     print("$dada, ")
     dada = llegirFitxerDirecte(lector, "")
-    print("Adreça postal: $dada, ")
+    print("Adreça postal: ${dada.toString().trim()}, ")
     dada = llegirFitxerDirecte(lector, "")
-    print("Email: $dada, ")
+    print("Email: ${dada.toString().trim()}, ")
     dada = llegirFitxerDirecte(lector, true)
     print("Es vip?: $dada.")
     println()
@@ -308,7 +307,7 @@ fun modificarClient(
     var esCorrecte: Boolean = false
     var clientTemporal = crearClient()
     clientTemporal = dadesClient(clientTemporal, fileCliente, false, codi)
-    altaClient(clientTemporal, fileCliente, index,posicio ,escriureCodi = false)
+    altaClient(clientTemporal, fileCliente, index, posicio, escriureCodi = false)
 }
 
 
@@ -320,12 +319,12 @@ fun modificarClient(
  * @author Hamza Ammi
  * @see esborrarClient
  */
-fun gestionarEsborrarClient(fileCliente: File,index: File) {
+fun gestionarEsborrarClient(fileCliente: File, index: File) {
     var codi: Int =
         demanarEnter("Introdueix el codi del client que vols esborrar: ", Integer.MIN_VALUE, Integer.MAX_VALUE)
     var resultat = consultaClientCodi(index, codi)
     if (resultat == Long.MIN_VALUE) println("No s'ha trobat cap client amb el codi: " + codi)
-    else esborrarClient(fileCliente, index, codi)
+    else esborrarClient(index, codi)
 }
 
 
@@ -337,28 +336,43 @@ fun gestionarEsborrarClient(fileCliente: File,index: File) {
  * @author Ezequiel Carracedo
  * @author Hamza Ammi
  */
-fun esborrarClient(fileCliente: File,index: File, codi: Int) {
+fun esborrarClient(index: File, codi: Int) {
     var esCorrecte: Boolean = false
-    var copiaFile = File("copiaFile.dat")
-    var copiaIndex = File("copiaIndex.dat")
-    fileCliente.copyTo(copiaFile, true)
-    index.copyTo(copiaIndex, true)
-    var escriptor = obrirEscriptors(fileCliente)
-    var lectorCopia = obrirLectors(copiaFile)
-    fileCliente.writeText("")
-    copiaIndex.writeText("")
+    var escriptorIndex = obrirAccesDirecteEscriptor(index)
+    var llegirIndex = obrirAccesDirecteLector(index)
     do {
-        var dada = llegirFitxer(lectorCopia, codi)
+        var dada = llegirFitxerDirecte(llegirIndex, codi)
         if (dada == "") esCorrecte = true
         else {
-            if (dada != codi) {  //si es diferent al codi, el copiem,
-                escriureFitxer(escriptor, dada)
-                escriureClientFitxer(escriptor, lectorCopia)
-            } else iterarValorsIndex(lectorCopia)
+            if (dada == codi) { //Si trobem el codi, el guardem a min_value per deixarlo marcat.
+                escriptorIndex.seek(llegirIndex.filePointer - 4)
+                escriureFitxerDirecte(escriptorIndex, Int.MIN_VALUE)
+                escriureFitxerDirecte(escriptorIndex, Long.MIN_VALUE)
+            }
         }
     } while (!esCorrecte)
-    println("Client esborrat amb exit!")
-    tancarLectors(lectorCopia)
-    tancarEscriptors(escriptor)
-    copiaFile.delete()
+
+}
+
+fun imprimirPerCodi(index: File, fileCliente: File) {
+    var mapIndex: MutableMap<Int, Long> = mutableMapOf()
+    var lector = obrirLectors(index)
+    do {
+        var codi = llegirFitxer(lector, 0)
+        if (codi!=""){
+            var posicio = llegirFitxer(lector, 0L)
+
+            mapIndex[codi as Int] = posicio as Long
+        }
+    }while (codi!="")
+
+   var mapOrdenat = mapIndex.toSortedMap()
+
+    for (posicio in mapOrdenat.values) {
+        if (posicio != Long.MIN_VALUE) {
+            imprimirClient(fileCliente, posicio)
+        }
+    }
+
+
 }

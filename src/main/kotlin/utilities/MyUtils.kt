@@ -31,6 +31,9 @@ fun demanarString(msg: String, llargada: Int): String {
         resultat = scan.nextLine()
         if (resultat.length <= llargada) {
             esCorrecte = true
+            for (it in 0 .. llargada - resultat.length ) {
+                resultat += " "
+            }
         } else {
             println("Has posat mes caracters dels permesos, torna a provar: ")
         }

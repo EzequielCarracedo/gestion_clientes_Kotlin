@@ -9,13 +9,14 @@ import utilities.gestionarConsultaCodi
 import utilities.gestionarEsborrarClient
 import utilities.gestionarModificarCliente
 import utilities.imprimirLlistatClients
+import utilities.imprimirPerCodi
 import utilities.scan
 import utilities.tancarScanner
 import java.io.File
 
 
 enum class longituds(val longitud: Int) {
-    menu(6),
+    menu(7),
     nom(20),
     cognoms(30),
     adrecaPostal(40),
@@ -74,6 +75,7 @@ fun menuFitxer() {
         4)	Modificar un client
         5)	Esborrar un client
         6)  Llistat de tots els clients
+        7)  Llistat de clients ordenats per codi
         0)  Sortir
        
     """.trimIndent()
@@ -114,8 +116,9 @@ fun gestionarEleccio(eleccio: Int, fileCliente: File, index: File) {
 
         3 -> gestionarConsultaCodi(fileCliente, index)
         4 -> gestionarModificarCliente(fileCliente, index)
-        //  5 -> gestionarEsborrarClient(fileCliente)
+        5 -> gestionarEsborrarClient(fileCliente, index)
         6 -> imprimirLlistatClients(fileCliente, index)
+        7 -> imprimirPerCodi(index, fileCliente)
     }
 }
 
