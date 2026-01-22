@@ -325,7 +325,7 @@ fun gestionarEsborrarClient(fileCliente: File,index: File) {
         demanarEnter("Introdueix el codi del client que vols esborrar: ", Integer.MIN_VALUE, Integer.MAX_VALUE)
     var resultat = consultaClientCodi(index, codi)
     if (resultat == Long.MIN_VALUE) println("No s'ha trobat cap client amb el codi: " + codi)
-    else esborrarClient(fileCliente, codi)
+    else esborrarClient(fileCliente, index, codi)
 }
 
 
@@ -337,13 +337,16 @@ fun gestionarEsborrarClient(fileCliente: File,index: File) {
  * @author Ezequiel Carracedo
  * @author Hamza Ammi
  */
-fun esborrarClient(fileCliente: File, codi: Int) {
+fun esborrarClient(fileCliente: File,index: File, codi: Int) {
     var esCorrecte: Boolean = false
-    var copiaFile = File("copiaFile.txt")
+    var copiaFile = File("copiaFile.dat")
+    var copiaIndex = File("copiaIndex.dat")
     fileCliente.copyTo(copiaFile, true)
+    index.copyTo(copiaIndex, true)
     var escriptor = obrirEscriptors(fileCliente)
     var lectorCopia = obrirLectors(copiaFile)
     fileCliente.writeText("")
+    copiaIndex.writeText("")
     do {
         var dada = llegirFitxer(lectorCopia, codi)
         if (dada == "") esCorrecte = true
