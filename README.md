@@ -1,1 +1,17 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/mncifq8v)
+# Gestión de Clientes – Kotlin
+
+Proyecto académico desarrollado en Kotlin con Gradle, orientado a la gestión de clientes mediante ficheros binarios de acceso directo.
+
+## Funcionalidades
+- Alta, baja y modificación de clientes
+- Almacenamiento en fichero binario
+- Acceso directo a registros
+- Uso de enum class y data class
+
+## Tecnologías
+- Kotlin
+- Gradle
+- Ficheros binarios
+
+## Contexto
+Proyecto realizado en el marco del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM) en el ITB (Institut Tecnològic de Barcelona).
